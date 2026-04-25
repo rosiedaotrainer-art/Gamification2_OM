@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khám Phá Job Part-time Chân Ái Của Sinh Viên</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Space Grotesk"', 'sans-serif'],
+                    },
+                    colors: {
+                        student: {
+                            bg: '#F8FAFC', // Light blue/gray bg
+                            primary: '#6366F1', // Indigo
+                            secondary: '#EC4899', // Pink
+                            accent: '#FBBF24', // Yellow
+                            dark: '#1E293B' // Slate
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pop-in': 'popIn 0.5s cubic-bezier(0.26, 0.53, 0.74, 1.48) forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        popIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.8) translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'scale(1) translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F8FAFC;
+            color: #1E293B;
+            overflow-x: hidden;
+            /* Fun background pattern */
+            background-image: radial-gradient(#CBD5E1 2px, transparent 2px);
+            background-size: 30px 30px;
+        }
+        .neo-brutalism {
+            background: #ffffff;
+            border: 3px solid #1E293B;
+            box-shadow: 6px 6px 0px #1E293B;
+            transition: all 0.2s ease;
+            border-radius: 16px;
+        }
+        .neo-brutalism:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 8px 8px 0px #1E293B;
+        }
+        .neo-brutalism:active {
+            transform: translate(4px, 4px);
+            box-shadow: 2px 2px 0px #1E293B;
+        }
+        .text-outline {
+            color: #ffffff;
+            text-shadow: 
+                -2px -2px 0 #1E293B,  
+                 2px -2px 0 #1E293B,
+                -2px  2px 0 #1E293B,
+                 2px  2px 0 #1E293B;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #6366F1, #EC4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #F8FAFC; border-left: 2px solid #E2E8F0; }
+        ::-webkit-scrollbar-thumb { background: #6366F1; border-radius: 0px; border: 2px solid #1E293B; }
+        
+        .screen { display: none; }
+        .screen.active { display: flex; animation: popIn 0.5s cubic-bezier(0.26, 0.53, 0.74, 1.48) forwards; }
+
+        /* Floating decorations */
+        .deco-shape { position: absolute; z-index: 0; opacity: 0.8; }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center relative font-sans antialiased selection:bg-student-secondary selection:text-white">
+
+    <!-- Decorative Background Shapes -->
+    <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+        <div class="deco-shape bg-student-accent rounded-full w-32 h-32 top-10 left-10 border-4 border-student-dark animate-float" style="animation-delay: 0s;"></div>
+        <div class="deco-shape bg-student-primary w-24 h-24 bottom-20 left-20 border-4 border-student-dark transform rotate-12 animate-float" style="animation-delay: 1s;"></div>
+        <div class="deco-shape bg-student-secondary rounded-full w-40 h-40 top-20 right-10 border-4 border-student-dark animate-float" style="animation-delay: 2s;"></div>
+        <div class="deco-shape bg-green-400 w-28 h-28 bottom-10 right-20 rounded-xl border-4 border-student-dark transform -rotate-12 animate-float" style="animation-delay: 1.5s;"></div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="relative z-10 w-full max-w-2xl p-4 sm:p-6 md:p-8">
+        
+        <!-- HEADER -->
+        <header class="mb-8 flex justify-between items-center z-20 relative bg-white neo-brutalism p-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-student-primary flex items-center justify-center text-white font-bold border-2 border-student-dark text-xl">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <span class="font-bold text-xl tracking-tight text-student-dark">Uni<span class="text-student-secondary">Vibe</span></span>
+            </div>
+            <div id="progress-container" class="hidden items-center gap-3">
+                <div class="w-32 h-4 bg-gray-200 rounded-full border-2 border-student-dark overflow-hidden">
+                    <div id="progress-bar" class="h-full bg-student-accent w-0 transition-all duration-500 ease-out border-r-2 border-student-dark"></div>
+                </div>
+                <span id="progress-text" class="text-sm font-bold text-student-dark">0/4</span>
+            </div>
+        </header>
+
+        <!-- SCREEN 1: LANDING -->
+        <div id="screen-landing" class="screen active flex-col items-center text-center gap-6">
+            <div class="neo-brutalism bg-student-accent p-6 rotate-2 hover:rotate-0 transition-transform mb-4 inline-block">
+                <i class="fa-solid fa-face-grin-stars text-6xl text-student-dark"></i>
+            </div>
+            
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight text-student-dark">
+                Tìm Kiếm <br>
+                <span class="text-student-secondary text-outline text-5xl sm:text-6xl md:text-7xl">Job Chân Ái</span>
+            </h1>
+            
+            <div class="neo-brutalism bg-white p-6 max-w-md mx-auto relative mt-2 text-left">
+                <i class="fa-solid fa-quote-left text-student-primary text-2xl absolute top-4 left-4 opacity-20"></i>
+                <p class="text-student-dark text-base sm:text-lg font-medium relative z-10 pl-6">
+                    Đừng nhắm mắt chọn bừa việc làm thêm! 60 giây test nhanh này sẽ bóc trần "nhân cách đi làm" của bạn và gợi ý những công việc hái ra tiền mà vẫn chuẩn vibe.
+                </p>
+            </div>
+
+            <button onclick="startGame()" class="neo-brutalism bg-student-primary text-white font-bold text-xl py-4 px-10 flex items-center gap-3 mt-6 hover:bg-indigo-600">
+                Bắt Đầu Test Ngay!
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+            <div class="flex items-center gap-2 text-sm font-bold text-gray-500">
+                <i class="fa-solid fa-bolt text-student-accent"></i> Giải mã cực nhanh trong 1 phút
+            </div>
+        </div>
+
+        <!-- SCREEN 2: GAME / QUIZ -->
+        <div id="screen-game" class="screen flex-col w-full">
+            <div class="neo-brutalism bg-white p-6 sm:p-10 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-student-accent rounded-bl-full opacity-20"></div>
+                
+                <h2 id="question-text" class="text-2xl sm:text-3xl font-bold mb-8 leading-tight text-student-dark relative z-10">
+                    Loading question...
+                </h2>
+                
+                <div id="options-container" class="flex flex-col gap-4 relative z-10">
+                    <!-- Options will be injected here via JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN 3: LOADING RESULT -->
+        <div id="screen-loading" class="screen flex-col items-center justify-center text-center py-20 neo-brutalism bg-white">
+            <div class="relative w-32 h-32 mb-8 flex justify-center items-center">
+                <div class="absolute w-full h-full border-8 border-gray-200 border-t-student-secondary rounded-full animate-spin"></div>
+                <i class="fa-solid fa-magnifying-glass-dollar text-4xl text-student-primary animate-pulse"></i>
+            </div>
+            <h3 class="text-3xl font-extrabold mb-2 text-student-dark">Đang check năng lượng...</h3>
+            <p class="text-gray-500 font-medium text-lg">AI đang lục lọi xem đâu là bến đỗ part-time của bạn!</p>
+        </div>
+
+        <!-- SCREEN 4: RESULTS -->
+        <div id="screen-result" class="screen flex-col items-center w-full">
+            <div class="neo-brutalism bg-white p-6 sm:p-10 w-full text-center relative overflow-hidden">
+                <!-- Confetti Deco -->
+                <div class="absolute top-4 left-4 text-3xl text-student-accent"><i class="fa-solid fa-star"></i></div>
+                <div class="absolute bottom-4 right-4 text-3xl text-student-secondary"><i class="fa-solid fa-heart"></i></div>
+                
+                <div class="inline-block bg-student-dark text-white px-4 py-1 rounded-full font-bold text-sm mb-4 border-2 border-black transform -rotate-2">
+                    KẾT QUẢ CỦA BẠN
+                </div>
+                
+                <h2 id="result-title" class="text-4xl sm:text-5xl font-extrabold mb-2 text-student-primary">Chiến Thần Content</h2>
+                <h3 id="result-subtitle" class="text-xl font-bold mb-6 text-gray-500 uppercase tracking-wide">Tiktok / Viết lách / Design</h3>
+                
+                <div class="w-24 h-24 rounded-2xl bg-student-accent neo-brutalism flex items-center justify-center text-5xl mx-auto mb-6 text-student-dark">
+                    <i id="result-icon" class="fa-solid fa-pen-nib"></i>
+                </div>
+
+                <p id="result-desc" class="text-student-dark font-medium mb-8 leading-relaxed text-lg bg-gray-50 p-4 rounded-xl border-2 border-gray-200">
+                    Mô tả tính cách và vị trí phù hợp...
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button class="neo-brutalism bg-green-400 text-student-dark font-bold text-lg py-3 px-6 hover:bg-green-500 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-share-nodes"></i> Khoe Ngay
+                    </button>
+                    <button onclick="location.reload()" class="neo-brutalism bg-white text-student-dark font-bold text-lg py-3 px-6 hover:bg-gray-100 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-rotate-right"></i> Chơi Lại
+                    </button>
+                </div>
+            </div>
+            
+            <p class="mt-8 text-sm font-bold text-gray-500 text-center">
+                Made with <i class="fa-solid fa-heart text-student-secondary"></i> for Gen Z
+            </p>
+        </div>
+
+    </main>
+
+    <script>
+        // Quiz Data - Student Part-time Theme
+        const questions = [
+            {
+                question: "Sáng cuối tuần rảnh rỗi, bạn thường thấy mình đang làm gì?",
+                options: [
+                    { text: "Lên đồ xịn xò đi cafe, lượn lờ chụp ảnh sống ảo với hội bạn.", type: "social", icon: "fa-camera-retro" },
+                    { text: "Lướt TopTop, cày phim hoặc lọ mọ edit cái video vui vui.", type: "creator", icon: "fa-mobile-screen" },
+                    { text: "Ôn lại bài cũ trên trường hoặc nghiền ngẫm một cuốn sách mới.", type: "academic", icon: "fa-book-open" },
+                    { text: "Tìm mấy quán cafe yên tĩnh ngồi chill chill nghe nhạc, ngắm phố.", type: "chill", icon: "fa-mug-hot" }
+                ]
+            },
+            {
+                question: "Khi làm bài tập nhóm (Teamwork) trên trường, vai trò ruột của bạn là?",
+                options: [
+                    { text: "Cân phần nội dung học thuật nặng đô, đảm bảo điểm A+.", type: "academic", icon: "fa-brain" },
+                    { text: "Design slide thuyết trình đẹp xỉu ngang xỉu dọc.", type: "creator", icon: "fa-palette" },
+                    { text: "Người đại diện cầm mic thuyết trình, 'chém gió' mượt mà.", type: "social", icon: "fa-microphone-lines" },
+                    { text: "Lo hậu cần, book lịch họp, nhắc anh em chạy deadline.", type: "chill", icon: "fa-calendar-check" }
+                ]
+            },
+            {
+                question: "Nếu rơi vào cảnh 'viêm màng túi' cuối tháng, bạn sẽ xoay xở cách nào?",
+                options: [
+                    { text: "Apply ngay mấy job chạy sự kiện, PG/PB hoặc phục vụ lấy tiền tươi.", type: "social", icon: "fa-person-running" },
+                    { text: "Nhận thêm vài kèo design/viết lách/dịch thuật freelance làm ở nhà.", type: "creator", icon: "fa-laptop-code" },
+                    { text: "Mở lớp dạy kèm cho mấy đứa khóa dưới hoặc làm gia sư.", type: "academic", icon: "fa-chalkboard-user" },
+                    { text: "Xin ca đi làm thêm ở quán Trà Sữa/Cafe quen thuộc.", type: "chill", icon: "fa-store" }
+                ]
+            },
+            {
+                question: "Không gian làm việc khiến bạn 'bùng nổ' năng lượng nhất là ở đâu?",
+                options: [
+                    { text: "Chỗ nào đông vui, náo nhiệt, được tiếp xúc với nhiều người mới.", type: "social", icon: "fa-people-group" },
+                    { text: "Góc phòng ngủ decor đèn led cực chill, một mình một cõi.", type: "creator", icon: "fa-bed" },
+                    { text: "Thư viện trường hoặc không gian yên tĩnh tuyệt đối.", type: "academic", icon: "fa-building-columns" },
+                    { text: "Một quầy bar nhỏ thơm mùi cafe hoặc bánh ngọt.", type: "chill", icon: "fa-cookie-bite" }
+                ]
+            }
+        ];
+
+        // Results Data
+        const results = {
+            social: {
+                title: "Thánh Ngoại Giao",
+                subtitle: "Sự kiện / Telesale / Host cửa hàng",
+                desc: "Năng lượng hướng ngoại (Extrovert) của bạn cao ngút ngàn! Bạn không sợ đám đông, giao tiếp cực mượt và biết cách làm người khác vui vẻ. Các job part-time cần sự linh hoạt, gặp gỡ nhiều người chính là sân khấu để bạn tỏa sáng và kiếm bộn tiền.",
+                icon: "fa-handshake-angle"
+            },
+            creator: {
+                title: "Hệ Trữ Tình & Sáng Tạo",
+                subtitle: "Content Creator / Design / Viết lách",
+                desc: "Bạn có một tâm hồn bay bổng và đầy ắp ý tưởng (Gen Z chính hiệu). Bạn thích sự tự do, ghét gò bó thời gian. Công việc chân ái của bạn là ngồi nhà ôm laptop/điện thoại, sáng tạo nội dung, làm hình ảnh và chạy job freelance.",
+                icon: "fa-lightbulb"
+            },
+            academic: {
+                title: "Học Bá Ngầm",
+                subtitle: "Gia sư / Trợ giảng / Nghiên cứu",
+                desc: "Sự điềm tĩnh, logic và kho kiến thức siêu to khổng lồ là vũ khí của bạn. Bạn thích môi trường học thuật, kiên nhẫn chia sẻ và hướng dẫn người khác. Vừa kiếm được tiền, vừa củng cố kiến thức, job giáo dục sinh ra là dành cho bạn!",
+                icon: "fa-glasses"
+            },
+            chill: {
+                title: "Bậc Thầy Vibe Chill",
+                subtitle: "Barista / Phục vụ Cafe / Nhân viên Tiệm Bánh",
+                desc: "Bạn yêu cái đẹp, thích sự gọn gàng và những không gian mang 'vibe' nhẹ nhàng. Bạn có sự tỉ mỉ và chăm chỉ đáng nể. Việc đứng quầy pha chế những ly nước ngon lành hay sắp xếp tiệm bánh nhỏ nhắn sẽ khiến bạn cảm thấy đi làm như đi chữa lành.",
+                icon: "fa-blender"
+            }
+        };
+
+        // State variables
+        let currentQuestionIndex = 0;
+        let scores = {
+            social: 0,
+            creator: 0,
+            academic: 0,
+            chill: 0
+        };
+
+        // DOM Elements
+        const screens = {
+            landing: document.getElementById('screen-landing'),
+            game: document.getElementById('screen-game'),
+            loading: document.getElementById('screen-loading'),
+            result: document.getElementById('screen-result')
+        };
+        const progressContainer = document.getElementById('progress-container');
+        const progressBar = document.getElementById('progress-bar');
+        const progressText = document.getElementById('progress-text');
+
+        // Flow Functions
+        function switchScreen(screenName) {
+            Object.values(screens).forEach(screen => screen.classList.remove('active'));
+            screens[screenName].classList.add('active');
+        }
+
+        function startGame() {
+            switchScreen('game');
+            progressContainer.classList.add('flex');
+            progressContainer.classList.remove('hidden');
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const q = questions[currentQuestionIndex];
+            
+            const qText = document.getElementById('question-text');
+            const optionsContainer = document.getElementById('options-container');
+            
+            // Animation reset
+            qText.style.opacity = 0;
+            optionsContainer.style.opacity = 0;
+            
+            setTimeout(() => {
+                qText.innerHTML = `<span class="bg-student-secondary text-white px-3 py-1 rounded-lg mr-2 text-xl inline-block transform -rotate-3 border-2 border-student-dark">#${currentQuestionIndex + 1}</span> ${q.question}`;
+                
+                optionsContainer.innerHTML = '';
+                q.options.forEach((opt, index) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'neo-brutalism bg-white text-left p-4 sm:p-5 flex items-center gap-4 text-student-dark hover:bg-gray-50 group border-2 border-student-dark';
+                    btn.onclick = () => selectOption(opt.type);
+                    btn.innerHTML = `
+                        <div class="w-12 h-12 rounded-full bg-student-bg group-hover:bg-student-accent border-2 border-student-dark flex items-center justify-center shrink-0 transition-colors">
+                            <i class="fa-solid ${opt.icon} text-xl group-hover:scale-110 transition-transform"></i>
+                        </div>
+                        <span class="text-base sm:text-lg font-bold">${opt.text}</span>
+                    `;
+                    optionsContainer.appendChild(btn);
+                });
+
+                qText.style.transition = 'opacity 0.4s ease';
+                optionsContainer.style.transition = 'opacity 0.4s ease';
+                qText.style.opacity = 1;
+                optionsContainer.style.opacity = 1;
+
+                // Update Progress
+                const progressPct = ((currentQuestionIndex) / questions.length) * 100;
+                progressBar.style.width = `${progressPct}%`;
+                progressText.innerText = `${currentQuestionIndex + 1}/${questions.length}`;
+            }, 200);
+        }
+
+        function selectOption(type) {
+            scores[type]++;
+            currentQuestionIndex++;
+
+            if (currentQuestionIndex < questions.length) {
+                renderQuestion();
+            } else {
+                finishGame();
+            }
+        }
+
+        function finishGame() {
+            progressBar.style.width = `100%`;
+            progressText.innerText = `4/4`;
+            
+            switchScreen('loading');
+            progressContainer.style.opacity = 0; 
+
+            setTimeout(() => {
+                calculateAndShowResult();
+            }, 2000);
+        }
+
+        function calculateAndShowResult() {
+            let maxType = Object.keys(scores).reduce((a, b) => scores[a] > scores[b] ? a : b);
+            if(scores[maxType] === 0) maxType = 'social'; 
+
+            const resultData = results[maxType];
+
+            document.getElementById('result-title').innerText = resultData.title;
+            document.getElementById('result-subtitle').innerText = resultData.subtitle;
+            document.getElementById('result-desc').innerText = resultData.desc;
+            document.getElementById('result-icon').className = `fa-solid ${resultData.icon}`;
+            
+            // Thay đổi màu bg icon kết quả tùy type
+            const iconContainer = document.getElementById('result-icon').parentElement;
+            iconContainer.className = 'w-24 h-24 rounded-2xl neo-brutalism flex items-center justify-center text-5xl mx-auto mb-6 text-student-dark ' + 
+                (maxType === 'social' ? 'bg-student-accent' : 
+                 maxType === 'creator' ? 'bg-student-secondary text-white' : 
+                 maxType === 'academic' ? 'bg-student-primary text-white' : 'bg-green-400');
+
+            switchScreen('result');
+        }
+    </script>
+</body>
+</html>
